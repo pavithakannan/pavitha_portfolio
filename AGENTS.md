@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Portfolio rules
+- All personal content (name, bio, skills, journey, projects, articles, certificates, links, resume) lives in `src/content/portfolio.ts`; components read from it and never hardcode personal facts. Why: the owner edits one file.
+- Links render only when their URL is set (`repoUrl`, `demoUrl`, certificate `url`); never ship a dead or invented link. Why: owner requirement.
+- Shared chrome (background, navbar, footer) is mounted in `__root.tsx`; section components live in `src/components/site/`. Why: the blog article route reuses them.
+- Contact form writes go through `submitContact` (`src/lib/contact.functions.ts`) into `contact_submissions` with the admin client; the table has no anon/authenticated access. Why: visitors must never read submissions.
+- Timer-driven or looping motion must stop under `prefers-reduced-motion` and, when it changes text, have a pause control. Why: accessibility.
